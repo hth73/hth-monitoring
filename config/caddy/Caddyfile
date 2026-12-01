@@ -46,3 +46,7 @@ gitlab.htdom.lan {
   tls internal
 }
 
+rabbit.htdom.lan {
+  reverse_proxy rabbit:15672
+  tls internal
+}
