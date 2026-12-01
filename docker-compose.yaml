@@ -136,7 +136,7 @@ services:
       - '2224:22'
 
   rabbit:
-    image: docker.io/rabbitmq:4.1-management
+    image: docker.io/rabbitmq:4.4-management
     container_name: rabbit
     hostname: rabbit
     restart: always
