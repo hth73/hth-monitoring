@@ -140,21 +140,27 @@ services:
     container_name: rabbit
     hostname: rabbit
     restart: always
+    user: "999:999"
     networks: [homenet]
+    <<: [*default-dns, *default-security]
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     volumes:
       - "/opt/rabbitmq/data:/var/lib/rabbitmq"
+      - "./config/rabbitmq/certs/rabbit.htdom.lan.crt:/etc/rabbitmq/certs/server.crt:ro"
+      - "./config/rabbitmq/certs/rabbit.htdom.lan.key:/etc/rabbitmq/certs/server.key:ro"
+      - "./config/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro"
     ports:
       - "5672:5672"
+      - "5671:5671"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 30s
       timeout: 10s
       retries: 5
       start_period: 30s
-
+        
 #  oidc:
 #    image: docker.io/authelia/authelia:4.39
 #    container_name: oidc
