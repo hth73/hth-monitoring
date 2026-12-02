@@ -148,8 +148,8 @@ services:
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     volumes:
       - "/opt/rabbitmq/data:/var/lib/rabbitmq"
-      - "./config/rabbitmq/certs/rabbit.htdom.lan.crt:/etc/rabbitmq/certs/server.crt:ro"
-      - "./config/rabbitmq/certs/rabbit.htdom.lan.key:/etc/rabbitmq/certs/server.key:ro"
+      - "/opt/caddy/data/caddy/certificates/local/rabbit.htdom.lan/rabbit.htdom.lan.crt:/etc/rabbitmq/certs/server.crt:ro"
+      - "/opt/caddy/data/caddy/certificates/local/rabbit.htdom.lan/rabbit.htdom.lan.key:/etc/rabbitmq/certs/server.key:ro"
       - "./config/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro"
     ports:
       - "5672:5672"
