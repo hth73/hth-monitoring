@@ -50,3 +50,9 @@ rabbit.htdom.lan {
   reverse_proxy rabbit:15672
   tls internal
 }
+
+rustfs.htdom.lan {
+  reverse_proxy rustfs:9001
+  tls internal
+}
+

@@ -160,7 +160,29 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-        
+
+  rustfs:
+    image: docker.io/rustfs/rustfs:1.0.7
+    container_name: rustfs
+    hostname: rustfs
+    restart: always
+    user: "10001:10001"
+    <<: [*default-dns, *default-security]
+    networks:
+      - homenet
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+      RUSTFS_OBS_LOG_DIRECTORY: /var/log/rustfs/
+    volumes:
+      - "/opt/rustfs/data:/data"
+      - "/opt/rustfs/logs:/var/log/rustfs"
+    command: ["/data"]
+
 #  oidc:
 #    image: docker.io/authelia/authelia:4.39
 #    container_name: oidc
