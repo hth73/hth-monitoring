@@ -150,9 +150,10 @@ services:
       - "/opt/rabbitmq/data:/var/lib/rabbitmq"
       - "/opt/caddy/data/caddy/certificates/local/rabbit.htdom.lan/rabbit.htdom.lan.crt:/etc/rabbitmq/certs/server.crt:ro"
       - "/opt/caddy/data/caddy/certificates/local/rabbit.htdom.lan/rabbit.htdom.lan.key:/etc/rabbitmq/certs/server.key:ro"
+      - "./config/rabbitmq/certs/stackit-ca.crt:/etc/rabbitmq/certs/stackit-ca.crt:ro"
       - "./config/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro"
+      - "./config/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro"
     ports:
-      - "5672:5672"
       - "5671:5671"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]

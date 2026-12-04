@@ -1,0 +1,227 @@
+{
+  "queues": [
+    {
+      "name": "dmz_quarantine",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_released",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_outbound",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_rejected",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic"
+      }
+    },
+    {
+      "name": "dmz_scan.signature",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_scan.schema",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_scan.malware",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_scan.document",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    },
+    {
+      "name": "dmz_result",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "dmz_outbound",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "dmz_dlx",
+      "vhost": "/",
+      "type": "fanout",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "dmz_scan",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "dmz_result",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "dmz_outbound",
+      "vhost": "/",
+      "destination": "dmz_outbound",
+      "destination_type": "queue",
+      "routing_key": "status.in",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_outbound",
+      "vhost": "/",
+      "destination": "dmz_outbound",
+      "destination_type": "queue",
+      "routing_key": "export.request",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_dlx",
+      "vhost": "/",
+      "destination": "dmz_rejected",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_scan",
+      "vhost": "/",
+      "destination": "dmz_scan.signature",
+      "destination_type": "queue",
+      "routing_key": "scan.signature",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_scan",
+      "vhost": "/",
+      "destination": "dmz_scan.schema",
+      "destination_type": "queue",
+      "routing_key": "scan.schema",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_scan",
+      "vhost": "/",
+      "destination": "dmz_scan.malware",
+      "destination_type": "queue",
+      "routing_key": "scan.malware",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_scan",
+      "vhost": "/",
+      "destination": "dmz_scan.document",
+      "destination_type": "queue",
+      "routing_key": "scan.document",
+      "arguments": {}
+    },
+    {
+      "source": "dmz_result",
+      "vhost": "/",
+      "destination": "dmz_result",
+      "destination_type": "queue",
+      "routing_key": "result",
+      "arguments": {}
+    }
+  ],
+  "policies": [
+    {
+      "vhost": "/",
+      "name": "dmz-dlx",
+      "pattern": "^dmz_(quarantine|released|outbound|result|scan\\..+)$",
+      "apply-to": "queues",
+      "priority": 10,
+      "definition": {
+        "dead-letter-exchange": "dmz_dlx",
+        "delivery-limit": 5,
+        "dead-letter-strategy": "at-least-once",
+        "overflow": "reject-publish"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "vhost": "/",
+      "component": "shovel",
+      "name": "lab-fake-scanner",
+      "value": {
+        "src-protocol": "amqp091",
+        "src-uri": "amqp://",
+        "src-queue": "dmz_quarantine",
+        "src-predeclared": true,
+        "dest-protocol": "amqp091",
+        "dest-uri": "amqp://",
+        "dest-queue": "dmz_released",
+        "dest-predeclared": true,
+        "ack-mode": "on-confirm",
+        "src-delete-after": "never",
+        "src-prefetch-count": 10,
+        "reconnect-delay": 5,
+        "add-forward-headers": false
+      }
+    }
+  ]
+}
+
