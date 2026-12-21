@@ -52,7 +52,18 @@ rabbit.htdom.lan {
 }
 
 rustfs.htdom.lan {
-  reverse_proxy rustfs:9001
+  reverse_proxy rustfs:9001 {
+    health_uri /rustfs/console/health
+    health_interval 10s
+  }
+  tls internal
+}
+
+s3-rustfs.htdom.lan {
+  reverse_proxy rustfs:9000 {
+    health_uri /health/ready
+    health_interval 10s
+  }
   tls internal
 }
 
