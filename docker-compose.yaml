@@ -179,6 +179,7 @@ services:
       RUSTFS_CONSOLE_ENABLE: "true"
       RUSTFS_OBS_LOGGER_LEVEL: error
       RUSTFS_OBS_LOG_DIRECTORY: /var/log/rustfs/
+      RUSTFS_REGION: eu-central-1
     volumes:
       - "/opt/rustfs/data:/data"
       - "/opt/rustfs/logs:/var/log/rustfs"
