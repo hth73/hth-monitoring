@@ -106,3 +106,10 @@ https://grafana.htdom.lan # admin/admin
 ## Grafana Data Sources konfigurieren
 Home -> Connections -> Data sources -> Add new data source -> Prometheus
 https://grafana.htdom.lan/connections/datasources
+
+## Grafana Reset Password
+```bash
+docker exec -it grafana /usr/share/grafana/bin/grafana cli admin reset-admin-password 'NEUES_PASSWORT'
+```
+
+
