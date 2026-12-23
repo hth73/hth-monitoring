@@ -51,6 +51,11 @@ rabbit.htdom.lan {
   tls internal
 }
 
+yopass.htdom.lan {
+  reverse_proxy yopass:80
+  tls internal
+}
+
 rustfs.htdom.lan {
   reverse_proxy rustfs:9001 {
     health_uri /rustfs/console/health
